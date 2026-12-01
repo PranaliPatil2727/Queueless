@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt {{ entry.ticket_number }} - Queueless</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f3f6fb; margin: 0; padding: 40px 16px; color: #0b1c30; }
+  .card { max-width: 420px; margin: auto; background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+  .brand { font-weight: 700; color: #0058be; font-size: 18px; }
+  .muted { color: #5b6475; font-size: 13px; margin-top: 2px; }
+  .ticket { font-size: 46px; font-weight: 700; margin: 18px 0 8px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #e5eaf2; font-size: 14px; }
+  .row span:first-child { color: #5b6475; }
+  .row span:last-child { font-weight: 600; text-align: right; }
+  .btns { margin-top: 22px; display: flex; gap: 10px; }
+  .btn { flex: 1; text-align: center; padding: 10px; border-radius: 8px; border: 0; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; }
+  .primary { background: #0058be; color: #fff; }
+  .light { background: #e5eeff; color: #0058be; }
+  @media print { body { background: #fff; padding: 0; } .card { box-shadow: none; } .btns { display: none; } }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">Queueless</div>
+    <div class="muted">Queue receipt</div>
+
+    <div class="ticket">{{ entry.ticket_number }}</div>
+
+    <div class="row"><span>Name</span><span>{{ request.user.get_full_name|default:request.user.username }}</span></div>
+    <div class="row"><span>Service</span><span>{{ entry.service.name }}</span></div>
+    <div class="row"><span>Category</span><span>{{ entry.service.get_category_display }}</span></div>
+    <div class="row"><span>Status</span><span>{{ entry.get_status_display }}</span></div>
+    <div class="row"><span>Check-in</span><span>{{ entry.joined_at|date:"d M Y, g:i A" }}</span></div>
+
+    <div class="btns">
+      <button class="btn primary" onclick="window.print()">Print</button>
+      <a class="btn light" href="/client-dashboard/">Back</a>
+    </div>
+  </div>
+</body>
+</html>

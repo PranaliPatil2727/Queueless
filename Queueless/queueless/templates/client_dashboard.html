@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-dim": "#cbdbf5", "on-surface-variant": "#424754", "on-secondary-container": "#345581", "surface": "#f8f9ff", "inverse-primary": "#adc6ff", "on-error": "#ffffff", "on-primary-container": "#fefcff", "tertiary": "#366175", "primary": "#0058be", "on-tertiary-fixed": "#001f2a", "surface-bright": "#f8f9ff", "tertiary-fixed": "#bee9ff", "on-tertiary": "#ffffff", "on-tertiary-fixed-variant": "#1e4c5f", "primary-container": "#2170e4", "surface-tint": "#005ac2", "on-surface": "#0b1c30", "error": "#ba1a1a", "inverse-surface": "#213145", "on-error-container": "#93000a", "on-tertiary-container": "#fbfdff", "surface-container-high": "#dce9ff", "tertiary-container": "#4f7a8e", "secondary-fixed": "#d4e3ff", "on-secondary": "#ffffff", "primary-fixed-dim": "#adc6ff", "surface-container-lowest": "#ffffff", "outline-variant": "#c2c6d6", "secondary": "#3f608c", "on-primary": "#ffffff", "secondary-container": "#aacbfd", "on-primary-fixed": "#001a42", "on-secondary-fixed": "#001c3a", "inverse-on-surface": "#eaf1ff", "on-primary-fixed-variant": "#004395", "surface-container": "#e5eeff", "secondary-fixed-dim": "#a8c8fa", "tertiary-fixed-dim": "#a1cde3", "primary-fixed": "#d8e2ff", "on-background": "#0b1c30", "outline": "#727785", "on-secondary-fixed-variant": "#254872", "background": "#f8f9ff", "surface-container-highest": "#d3e4fe", "surface-variant": "#d3e4fe", "surface-container-low": "#eff4ff", "error-container": "#ffdad6" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin-mobile": "1rem", "margin": "2rem", "space-md": "1rem", "space-xs": "0.25rem", "gutter": "1.5rem", "space-sm": "0.5rem", "gutter-mobile": "1rem", "space-xl": "2.5rem", "space-lg": "1.5rem" }, fontFamily: { "body-lg": ["Plus Jakarta Sans"], "headline-sm": ["Space Grotesk"], "headline-md": ["Space Grotesk"], "display-ticket-mobile": ["Space Grotesk"], "body-sm": ["Plus Jakarta Sans"], "label-caps": ["Space Grotesk"], "headline-xl": ["Space Grotesk"], "headline-xl-mobile": ["Space Grotesk"], "label-md": ["Plus Jakarta Sans"], "headline-lg": ["Space Grotesk"], "headline-lg-mobile": ["Space Grotesk"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "display-ticket": ["Space Grotesk"] }, fontSize: { "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "display-ticket-mobile": ["48px", { "lineHeight": "52px", "fontWeight": "700" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "label-caps": ["11px", { "lineHeight": "16px", "fontWeight": "700" }], "headline-xl": ["48px", { "lineHeight": "56px", "fontWeight": "700" }], "headline-xl-mobile": ["36px", { "lineHeight": "44px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "700" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "display-ticket": ["72px", { "lineHeight": "72px", "fontWeight": "700" }] } } } };</script></head><body class="bg-background font-body-md text-on-surface antialiased">
+  {% csrf_token %}
+  {% include 'navbar.html' %}
+  <main class="w-full pt-16 bg-background min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full max-w-7xl mx-auto px-margin-mobile md:px-margin py-space-lg flex flex-col gap-space-xl">
+<!-- Top Welcome Banner & Live Summary Pill -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-primary mb-space-xs">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-primary">Live Session Active</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">
+          Welcome back, {{ request.user.get_full_name|default:request.user.username }}!
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-1">
+          Monitor your virtual queues and select new campus, government, hospital, or banking services in real time.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-sm rounded-xl">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">notifications_active</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Live Notifications</span>
+<span class="font-label-lg text-label-lg text-on-surface">On-page alerts when your turn is near</span>
+</div>
+</div>
+</div>
+
+<!-- Active Ticket Spotlight Card -->
+{% if entry %}
+<!-- Active Ticket Spotlight Card -->
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-md overflow-hidden relative">
+
+  <!-- Status banner -->
+  <div class="flex items-center gap-space-sm px-space-lg md:px-space-xl py-space-sm font-label-lg text-label-lg {{ banner.box }}">
+    <span class="material-symbols-outlined text-[20px]">{{ banner.icon }}</span>
+    <span>{{ banner.text }}</span>
+  </div>
+
+  <!-- Header -->
+  <div class="flex items-center justify-between gap-space-sm px-space-lg md:px-space-xl pt-space-lg">
+    <div class="flex items-center gap-space-sm">
+      {% if is_active %}<span class="inline-block w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>{% endif %}
+      <span class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant">{% if is_active %}Live Active Ticket{% else %}Your Last Ticket{% endif %}</span>
+    </div>
+    <span class="px-3 py-1 rounded-full font-label-caps text-label-caps uppercase tracking-widest {{ banner.badge }}">{{ status_label }}</span>
+  </div>
+
+  <!-- Main row -->
+  <div class="flex flex-col lg:flex-row lg:items-stretch gap-space-lg px-space-lg md:px-space-xl py-space-lg">
+
+    <div class="flex flex-col justify-center lg:w-60 shrink-0">
+      <span class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant">Ticket Identifier</span>
+      <h2 class="font-display-ticket text-display-ticket-mobile md:text-display-ticket text-on-surface tracking-tight leading-none mt-space-xs">{{ entry.ticket_number }}</h2>
+    </div>
+
+    <div class="flex-1 min-w-0 flex flex-col gap-space-md lg:border-l lg:border-surface-container lg:pl-space-lg">
+      <div class="bg-surface-container-low rounded-lg p-space-md flex items-center justify-between gap-space-md">
+        <div class="flex flex-col min-w-0">
+          <span class="font-body-sm text-body-sm text-on-surface-variant">Requested Service</span>
+          <span class="font-headline-sm text-headline-sm text-on-surface">{{ entry.service.name }}</span>
+          <span class="font-body-sm text-body-sm text-on-surface-variant">{{ entry.service.get_category_display }}</span>
+        </div>
+        <div class="w-10 h-10 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center shrink-0 shadow-sm">
+          <span class="material-symbols-outlined text-[22px]">{{ category_icon }}</span>
+        </div>
+      </div>
+
+      {% if entry.status == 'WAITING' %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+        <div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-xs">
+          <div class="flex items-center gap-space-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px]">group</span>
+            <span class="font-label-md text-label-md">Current Position</span>
+          </div>
+          <span class="font-headline-md text-headline-md text-on-surface">#{{ position }} in line</span>
+          <span class="font-body-sm text-body-sm text-primary">{{ ahead }} ticket{{ ahead|pluralize }} ahead</span>
+        </div>
+        <div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-xs">
+          <div class="flex items-center gap-space-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px]">hourglass_top</span>
+            <span class="font-label-md text-label-md">Estimated Waiting</span>
+          </div>
+          <span class="font-headline-md text-headline-md text-on-surface">{{ wait }} mins</span>
+          <span class="font-body-sm text-body-sm text-on-surface-variant">Avg ~{{ entry.service.average_service_time }}m/service</span>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="flex flex-col justify-center gap-space-sm lg:w-56 shrink-0 lg:border-l lg:border-surface-container lg:pl-space-lg">
+      {% if is_active %}
+      <a class="inline-flex items-center justify-center gap-space-xs bg-primary text-on-primary font-label-lg text-label-lg px-space-lg py-space-sm rounded-lg shadow-sm hover:bg-primary-container transition-all whitespace-nowrap" href="/queue-status/">
+        <span class="material-symbols-outlined text-[18px]">visibility</span>
+        Live Queue Board
+      </a>
+      <button class="inline-flex items-center justify-center gap-space-xs bg-error-container/40 text-error font-label-lg text-label-lg px-space-lg py-space-sm rounded-lg hover:bg-error-container hover:text-on-error-container transition-all whitespace-nowrap" id="leaveQueueBtn" type="button" data-ticket-id="{{ entry.id }}" data-ticket-number="{{ entry.ticket_number }}">
+        <span class="material-symbols-outlined text-[18px]">logout</span>
+        <span>Leave Queue</span>
+      </button>
+      {% else %}
+      <a class="inline-flex items-center justify-center gap-space-xs bg-primary text-on-primary font-label-lg text-label-lg px-space-lg py-space-sm rounded-lg shadow-sm hover:bg-primary-container transition-all whitespace-nowrap" href="/services/">
+        <span class="material-symbols-outlined text-[18px]">add</span>
+        Join Another Queue
+      </a>
+      {% if entry.status == 'COMPLETED' %}
+      <a class="inline-flex items-center justify-center gap-space-xs bg-surface-container text-primary font-label-lg text-label-lg px-space-lg py-space-sm rounded-lg hover:bg-surface-container-high transition-all whitespace-nowrap" href="{% url 'receipt' entry.id %}" target="_blank">
+        <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+        View Receipt
+      </a>
+      {% endif %}
+      {% endif %}
+    </div>
+  </div>
+
+  {% if is_active %}
+  <div class="bg-surface-container-low px-space-lg md:px-space-xl py-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-sm text-on-surface-variant">
+    <div class="flex items-center gap-space-xs">
+      <span class="material-symbols-outlined text-[20px] text-primary">notifications_active</span>
+      <span class="font-body-sm text-body-sm">An alert appears here when your turn is near</span>
+    </div>
+    <div class="flex items-center gap-space-xs">
+      <span class="material-symbols-outlined text-primary text-[16px]">sync</span>
+      <span class="font-label-md text-label-md">Auto-refreshing every 10 seconds</span>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% else %}
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-md p-space-xl flex flex-col items-center text-center gap-space-md">
+  <div class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-primary">
+    <span class="material-symbols-outlined text-[28px]">confirmation_number</span>
+  </div>
+  <h2 class="font-headline-md text-headline-md text-on-surface">No active ticket</h2>
+  <p class="font-body-md text-body-md text-on-surface-variant">Join a queue from the services page to get your digital ticket.</p>
+  <a href="/services/" class="inline-flex items-center gap-space-xs bg-primary text-on-primary font-label-lg text-label-lg px-space-lg py-space-sm rounded-lg hover:bg-primary-container transition-all">Browse Services</a>
+</div>
+{% endif %}
+<div class="flex flex-col gap-space-md">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-xs">
+<div>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-primary">Discover &amp; Check In</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">Available Services</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Select an operational institution to get an instant digital pass</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+
+<!-- Category 1: College Campuses -->
+<div class="rounded-xl bg-surface-container-lowest shadow-md hover:shadow-xl transition-all p-space-lg flex flex-col justify-between group">
+<div class="flex flex-col">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high text-primary flex items-center justify-center mb-space-md group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[28px]">school</span>
+</div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Campuses</span>
+<span class="font-label-md text-label-md text-primary bg-surface-container px-2 py-0.5 rounded-full">4 Active</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">College Campuses</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+              Academic advising, registrar filings, student bursar desks, and campus ID issuance.
+            </p>
+<div class="mt-space-md pt-space-md bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-1 text-on-surface-variant font-body-sm">
+<div class="flex justify-between items-center text-[13px]">
+<span class="">Avg. Service Pace:</span>
+<span class="font-semibold text-on-surface">6-9 mins</span>
+</div>
+<div class="flex justify-between items-center text-[13px]">
+<span class="">Open Counters:</span>
+<span class="font-semibold text-on-surface">12 booths</span>
+</div>
+</div>
+</div>
+<a class="mt-space-lg inline-flex items-center justify-center gap-space-xs bg-primary text-on-primary font-label-lg text-label-lg py-space-sm px-space-md rounded-lg hover:bg-primary-container transition-all" data-path="join-a-queue" href="/services/?category=campuses">
+            Join a Queue
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- Category 2: Government Offices -->
+<div class="rounded-xl bg-surface-container-lowest shadow-md hover:shadow-xl transition-all p-space-lg flex flex-col justify-between group">
+<div class="flex flex-col">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high text-secondary flex items-center justify-center mb-space-md group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined text-[28px]">account_balance</span>
+</div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Civic</span>
+<span class="font-label-md text-label-md text-secondary bg-surface-container px-2 py-0.5 rounded-full">8 Active</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Government Offices</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+              Licensing bureaus, municipal documents, identity validation, and civil affairs counters.
+            </p>
+<div class="mt-space-md pt-space-md bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-1 text-on-surface-variant font-body-sm">
+<div class="flex justify-between items-center text-[13px]">
+<span class="">Avg. Service Pace:</span>
+<span class="font-semibold text-on-surface">12-15 mins</span>
+</div>
+<div class="flex justify-between items-center text-[13px]">
+<span class="">Open Counters:</span>
+<span class="font-semibold text-on-surface">18 booths</span>
+</div>
+</div>
+</div>
+<a class="mt-space-lg inline-flex items-center justify-center gap-space-xs bg-primary text-on-primary font-label-lg text-label-lg py-space-sm px-space-md rounded-lg hover:bg-primary-container transition-all" data-path="join-a-queue" 	href="/services/?category=government">
+            Join a Queue
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- Category 3: Hospitals -->
+<div class="rounded-xl bg-surface-container-lowest shadow-md hover:shadow-xl transition-all p-space-lg flex flex-col justify-between group">
+<div class="flex flex-col">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high text-tertiary flex items-center justify-center mb-space-md group-hover:bg-tertiary group-hover:text-on-tertiary transition-all">
+<span class="material-symbols-outlined text-[28px]">local_hospital</span>
+</div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Healthcare</span>
+<span class="font-label-md text-label-md text-tertiary bg-surface-container px-2 py-0.5 rounded-full">3 Active</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Hospitals &amp; Clinics</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+              Outpatient triage check-ins, lab specimen drop-offs, and pharmacy dispensing windows.
+            </p>
+<div class="mt-space-md pt-space-md bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-1 text-on-surface-variant font-body-sm">
+<div class="flex justify-between items-center text-[13px]">
+<span class="">Avg. Service Pace:</span>
+<span class="font-semibold text-on-surface">5-8 mins</span>
+</div>
+<div class="flex justify-between items-center text-[13px]">
+<span class="">Open Counters:</span>
+<span class="font-semibold text-on-surface">8 booths</span>
+</div>
+</div>
+</div>
+<a class="mt-space-lg inline-flex items-center justify-center gap-space-xs bg-primary text-on-primary font-label-lg text-label-lg py-space-sm px-space-md rounded-lg hover:bg-primary-container transition-all" data-path="join-a-queue" href="/services/?category=hospitals"></a>
+            Join a Queue
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- Category 4: Banks -->
+<div class="rounded-xl bg-surface-container-lowest shadow-md hover:shadow-xl transition-all p-space-lg flex flex-col justify-between group">
+<div class="flex flex-col">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high text-primary-container flex items-center justify-center mb-space-md group-hover:bg-primary-container group-hover:text-on-primary-container transition-all">
+<span class="material-symbols-outlined text-[28px]">payments</span>
+</div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Finance</span>
+<span class="font-label-md text-label-md text-primary-container bg-surface-container px-2 py-0.5 rounded-full">6 Active</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Banking Centers</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+              Personal teller services, commercial draft deposits, notary verifications, and loans.
+            </p>
+<div class="mt-space-md pt-space-md bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-1 text-on-surface-variant font-body-sm">
+<div class="flex justify-between items-center text-[13px]">
+<span class="">Avg. Service Pace:</span>
+<span class="font-semibold text-on-surface">4-7 mins</span>
+</div>
+<div class="flex justify-between items-center text-[13px]">
+<span class="">Open Counters:</span>
+<span class="font-semibold text-on-surface">10 booths</span>
+</div>
+</div>
+</div>
+<a class="mt-space-lg inline-flex items-center justify-center gap-space-xs bg-primary text-on-primary font-label-lg text-label-lg py-space-sm px-space-md rounded-lg hover:bg-primary-container transition-all" data-path="join-a-queue" 	href="/services/?category=banks"></a>
+            Join a Queue
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Queue History Table Section -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-primary">Log &amp; Records</span>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Recent Queue Activity</h2>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing your last {{ history|length }} ticket{{ history|length|pluralize }}</span>
+</div>
+<div class="w-full rounded-2xl bg-surface-container-lowest shadow-md overflow-hidden">
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps uppercase">
+<th class="py-space-sm px-space-md md:px-space-lg">Ticket</th>
+<th class="py-space-sm px-space-md">Service Name</th>
+<th class="py-space-sm px-space-md">Status</th>
+<th class="py-space-sm px-space-md">Timestamp</th>
+<th class="py-space-sm px-space-md text-right">Action</th>
+</tr>
+</thead>
+{% for h in history %}
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+  <td class="py-space-md px-space-md md:px-space-lg">
+    <span class="font-headline-sm text-headline-sm {% if h.status == 'SKIPPED' %}text-outline{% else %}text-on-surface{% endif %}">{{ h.ticket_number }}</span>
+  </td>
+  <td class="py-space-md px-space-md">
+    <div class="flex flex-col">
+      <span class="font-label-lg text-label-lg text-on-surface">{{ h.service.name }}</span>
+      <span class="font-body-sm text-body-sm text-on-surface-variant">{{ h.service.get_category_display }}</span>
+    </div>
+  </td>
+  <td class="py-space-md px-space-md">
+    {% if h.status == 'COMPLETED' %}
+    <span class="inline-flex items-center gap-1 font-label-caps text-label-caps px-space-sm py-1 rounded-full bg-surface-container-high text-primary uppercase">
+      <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Completed
+    </span>
+    {% else %}
+    <span class="inline-flex items-center gap-1 font-label-caps text-label-caps px-space-sm py-1 rounded-full bg-error-container text-on-error-container uppercase">
+      <span class="w-1.5 h-1.5 rounded-full bg-error"></span>Skipped
+    </span>
+    {% endif %}
+  </td>
+  <td class="py-space-md px-space-md">
+    <div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+      <span class="material-symbols-outlined text-[16px]">schedule</span>
+      {{ h.joined_at|date:"d M Y, g:i A" }}
+    </div>
+  </td>
+  <td class="py-space-md px-space-md text-right">
+    {% if h.status == 'COMPLETED' %}
+    <a href="{% url 'receipt' h.id %}" target="_blank" class="font-label-lg text-label-lg text-primary hover:text-primary-container inline-flex items-center gap-1">
+      <span class="material-symbols-outlined text-[16px]">receipt_long</span>
+      Receipt
+    </a>
+    {% else %}
+    <button type="button" onclick="rejoinQueue('{{ h.service.id }}')" class="font-label-lg text-label-lg text-primary hover:text-primary-container inline-flex items-center gap-1">
+      <span class="material-symbols-outlined text-[16px]">replay</span>
+      Requeue
+    </button>
+    {% endif %}
+  </td>
+</tr>
+{% empty %}
+<tr>
+  <td colspan="5" class="py-space-lg px-space-lg text-center text-on-surface-variant font-body-sm text-body-sm">No completed or skipped tickets yet.</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  const leaveBtn = document.getElementById('leaveQueueBtn');
+  if (leaveBtn) {
+    leaveBtn.addEventListener('click', async function () {
+      const number = leaveBtn.dataset.ticketNumber;
+      if (!confirm(`Are you sure you want to forfeit ticket ${number}? Your position will be given to the next person.`)) return;
+
+      const csrfToken = document.querySelector('input[name="csrfmiddlewaretoken"]')?.value;
+      try {
+        const response = await fetch("{% url 'leave_queue' %}", {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': csrfToken
+          },
+          body: new URLSearchParams({ entry_id: leaveBtn.dataset.ticketId })
+        });
+        const data = await response.json();
+        if (!response.ok) { alert(data.error || 'Could not leave the queue.'); return; }
+        window.location.reload();
+      } catch (err) {
+        console.error(err);
+        alert('Could not connect to the server. Please try again.');
+      }
+    });
+  }
+  
+  // Requeue a skipped ticket from the history table
+  async function rejoinQueue(serviceId) {
+    const csrfToken = document.querySelector('input[name="csrfmiddlewaretoken"]')?.value;
+    try {
+      const response = await fetch('/join-queue/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'X-CSRFToken': csrfToken
+        },
+        body: new URLSearchParams({ service_id: serviceId })
+      });
+      const data = await response.json();
+      if (!response.ok) { alert(data.error || 'Could not join the queue.'); return; }
+      window.location.reload();
+    } catch (err) {
+      console.error(err);
+      alert('Could not connect to the server. Please try again.');
+    }
+  }
+
+  // Refresh every 10 seconds while a ticket is active
+  if (document.getElementById('leaveQueueBtn')) {
+    setInterval(function () { window.location.reload(); }, 10000);
+  }
+</script></main>
+<footer class="w-full bg-surface-container-lowest shadow-[0_-1px_8px_rgba(0,0,0,0.03)]">
+    <div class="w-full px-margin py-space-xl flex flex-col items-center text-center gap-space-lg">
+
+        <!-- Single Queueless logo -->
+        <div class="flex items-center gap-space-sm">
+            <div class="w-10 h-10 rounded-xl bg-[#0058BE] flex items-center justify-center text-white font-bold text-2xl">
+                Q
+            </div>
+            <span class="font-bold text-2xl text-[#0B1C30]">Queueless</span>
+        </div>
+
+        <!-- Description -->
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+            Queueless is a universal virtual queue management platform that allows people to join queues digitally instead of standing in physical lines across college campuses, government offices, hospitals, and banks.
+        </p>
+
+        <!-- Footer links -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter">
+            <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors"
+               href="/">Home</a>
+
+            <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors"
+               href="/services/">Services</a>
+        </div>
+
+        <!-- Copyright -->
+        <p class="font-body-sm text-body-sm text-outline pt-space-md">
+            © 2026 Queueless. All rights reserved.
+        </p>
+
+    </div>
+</footer>
+
+</body></html>

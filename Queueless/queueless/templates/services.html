@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-dim": "#cbdbf5", "on-surface-variant": "#424754", "on-secondary-container": "#345581", "surface": "#f8f9ff", "inverse-primary": "#adc6ff", "on-error": "#ffffff", "on-primary-container": "#fefcff", "tertiary": "#366175", "primary": "#0058be", "on-tertiary-fixed": "#001f2a", "surface-bright": "#f8f9ff", "tertiary-fixed": "#bee9ff", "on-tertiary": "#ffffff", "on-tertiary-fixed-variant": "#1e4c5f", "primary-container": "#2170e4", "surface-tint": "#005ac2", "on-surface": "#0b1c30", "error": "#ba1a1a", "inverse-surface": "#213145", "on-error-container": "#93000a", "on-tertiary-container": "#fbfdff", "surface-container-high": "#dce9ff", "tertiary-container": "#4f7a8e", "secondary-fixed": "#d4e3ff", "on-secondary": "#ffffff", "primary-fixed-dim": "#adc6ff", "surface-container-lowest": "#ffffff", "outline-variant": "#c2c6d6", "secondary": "#3f608c", "on-primary": "#ffffff", "secondary-container": "#aacbfd", "on-primary-fixed": "#001a42", "on-secondary-fixed": "#001c3a", "inverse-on-surface": "#eaf1ff", "on-primary-fixed-variant": "#004395", "surface-container": "#e5eeff", "secondary-fixed-dim": "#a8c8fa", "tertiary-fixed-dim": "#a1cde3", "primary-fixed": "#d8e2ff", "on-background": "#0b1c30", "outline": "#727785", "on-secondary-fixed-variant": "#254872", "background": "#f8f9ff", "surface-container-highest": "#d3e4fe", "surface-variant": "#d3e4fe", "surface-container-low": "#eff4ff", "error-container": "#ffdad6" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin-mobile": "1rem", "margin": "2rem", "space-md": "1rem", "space-xs": "0.25rem", "gutter": "1.5rem", "space-sm": "0.5rem", "gutter-mobile": "1rem", "space-xl": "2.5rem", "space-lg": "1.5rem" }, fontFamily: { "body-lg": ["Plus Jakarta Sans"], "headline-sm": ["Space Grotesk"], "headline-md": ["Space Grotesk"], "display-ticket-mobile": ["Space Grotesk"], "body-sm": ["Plus Jakarta Sans"], "label-caps": ["Space Grotesk"], "headline-xl": ["Space Grotesk"], "headline-xl-mobile": ["Space Grotesk"], "label-md": ["Plus Jakarta Sans"], "headline-lg": ["Space Grotesk"], "headline-lg-mobile": ["Space Grotesk"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "display-ticket": ["Space Grotesk"] }, fontSize: { "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "display-ticket-mobile": ["48px", { "lineHeight": "52px", "fontWeight": "700" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "label-caps": ["11px", { "lineHeight": "16px", "fontWeight": "700" }], "headline-xl": ["48px", { "lineHeight": "56px", "fontWeight": "700" }], "headline-xl-mobile": ["36px", { "lineHeight": "44px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "700" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "display-ticket": ["72px", { "lineHeight": "72px", "fontWeight": "700" }] } } } };</script></head><body class="bg-background font-body-md text-on-surface antialiased"> {% csrf_token %}
+ {% include 'navbar.html' %}
+  <main class="w-full pt-16 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Live Status Toast / Quick Notice -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-32 opacity-0 transition-all duration-300 pointer-events-none" id="join-modal">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-xl flex items-center gap-space-md max-w-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">confirmation_number</span>
+</div>
+<div class="flex flex-col min-w-0 pr-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface text-sm">Ticket Issued</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate" id="modal-desc">You have joined the queue.</span>
+</div>
+<button class="p-space-xs text-outline hover:text-on-surface transition-colors" onclick="dismissNotification()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Page Header & Atmosphere -->
+<section class="relative w-full px-margin pt-space-xl pb-space-lg overflow-hidden">
+<div class="absolute -top-32 -left-20 w-96 h-96 rounded-full bg-primary-fixed-dim/20 blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/2 right-0 w-80 h-80 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none"></div>
+<div class="max-w-6xl mx-auto flex flex-col gap-space-md relative z-10">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+<span class="font-label-caps text-label-caps tracking-widest text-primary uppercase">Universal Service Network</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="max-w-2xl">
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Browse Services</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-xs">
+            Select an institution and service to take your virtual queue ticket immediately.
+          </p>
+</div>
+<!-- Telemetry Widget -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center gap-space-lg shrink-0">
+<div class="flex items-center gap-space-sm">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">System State</span>
+<span class="font-label-lg text-label-lg text-on-surface">Live Sync Active</span>
+</div>
+</div>
+<div class="h-8 w-px bg-surface-container"></div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Avg Processing</span>
+<span class="font-label-lg text-label-lg text-primary font-bold">8.4 mins</span>
+</div>
+</div>
+</div>
+<!-- Live Category Nav Filter Pill Group -->
+<div class="mt-space-lg flex flex-wrap items-center gap-space-sm bg-surface-container-low p-1.5 rounded-xl self-start shadow-sm">
+<button class="category-pill active flex items-center gap-space-xs px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-surface-container-lowest text-primary shadow-sm transition-all" id="tab-all" onclick="filterCategory('all')">
+<span class="material-symbols-outlined text-[18px]">apps</span>
+<span class="">All Sectors</span>
+<span class="ml-1 text-xs px-1.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant">12</span>
+</button>
+<button class="category-pill flex items-center gap-space-xs px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all" id="tab-campuses" onclick="filterCategory('campuses')">
+<span class="material-symbols-outlined text-[18px]">school</span>
+<span class="">College Campuses</span>
+</button>
+<button class="category-pill flex items-center gap-space-xs px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all" id="tab-government" onclick="filterCategory('government')">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+<span class="">Government Offices</span>
+</button>
+<button class="category-pill flex items-center gap-space-xs px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all" id="tab-hospitals" onclick="filterCategory('hospitals')">
+<span class="material-symbols-outlined text-[18px]">local_hospital</span>
+<span class="">Hospitals</span>
+</button>
+<button class="category-pill flex items-center gap-space-xs px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all" id="tab-banks" onclick="filterCategory('banks')">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span class="">Banks</span>
+</button>
+</div>
+</div>
+</section>
+
+<!-- Service Grids Container -->
+<div class="w-full px-margin pb-space-xl max-w-6xl mx-auto flex flex-col gap-space-xl">
+
+    <!-- CATEGORY 1: College Campuses -->
+    <section class="category-section flex flex-col gap-space-md transition-all duration-300"
+             id="section-campuses">
+
+        <div class="flex items-center justify-between pb-space-xs">
+            <div class="flex items-center gap-space-sm">
+                <div class="w-9 h-9 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+                    <span class="material-symbols-outlined text-[20px]">school</span>
+                </div>
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">College Campuses</h2>
+                    <p class="font-body-sm text-body-sm text-outline">Academic administration, student services, and facility counters</p>
+                </div>
+            </div>
+            <span class="font-label-caps text-label-caps tracking-widest text-outline uppercase">3 Services Available</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+            {% for service in services %}
+                {% if service.category == 'College' %}
+                <div class="group bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-200">
+                    <div class="flex flex-col gap-space-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-caps text-label-caps uppercase tracking-wider text-primary bg-surface-container px-2.5 py-1 rounded-full">Dept</span>
+                            <div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+                                <span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+                                <span>Avg wait: {{ service.average_service_time }} mins</span>
+                            </div>
+                        </div>
+                        <h3 class="font-headline-sm text-headline-sm text-on-surface mt-space-xs group-hover:text-primary transition-colors">{{ service.name }}</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Join the virtual queue for this college service without standing in a physical line.</p>
+                    </div>
+                    <div class="pt-space-lg mt-space-md">
+                        <button type="button" class="w-full inline-flex items-center justify-center gap-space-xs bg-primary text-on-primary font-label-lg text-label-lg px-space-md py-space-sm rounded-lg hover:bg-primary-container shadow-sm hover:-translate-y-0.5 active:translate-y-0 transition-all"
+                                onclick="handleJoinQueue('{{ service.id }}', '{{ service.name|escapejs }}', 'College', '{{ service.average_service_time }} mins')">
+                            <span class="material-symbols-outlined text-[18px]">confirmation_number</span>
+                            <span>Join Queue</span>
+                        </button>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- CATEGORY 2: Government Offices -->
+    <section class="category-section flex flex-col gap-space-md transition-all duration-300"
+             id="section-government">
+
+        <div class="flex items-center justify-between pb-space-xs">
+            <div class="flex items-center gap-space-sm">
+                <div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-[20px]">account_balance</span>
+                </div>
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Government Offices</h2>
+                    <p class="font-body-sm text-body-sm text-outline">Civil registration, certified documents, and public inquiries</p>
+                </div>
+            </div>
+            <span class="font-label-caps text-label-caps tracking-widest text-outline uppercase">3 Services Available</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+            {% for service in services %}
+                {% if service.category == 'Government Office' %}
+                <div class="group bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-200">
+                    <div class="flex flex-col gap-space-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-caps text-label-caps uppercase tracking-wider text-primary bg-surface-container px-2.5 py-1 rounded-full">Civic</span>
+                            <div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+                                <span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+                                <span>Avg wait: {{ service.average_service_time }} mins</span>
+                            </div>
+                        </div>
+                        <h3 class="font-headline-sm text-headline-sm text-on-surface mt-space-xs group-hover:text-primary transition-colors">{{ service.name }}</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Join the virtual queue for government documentation and public services.</p>
+                    </div>
+                    <div class="pt-space-lg mt-space-md">
+                        <button type="button" class="w-full inline-flex items-center justify-center gap-space-xs bg-primary text-on-primary font-label-lg text-label-lg px-space-md py-space-sm rounded-lg hover:bg-primary-container shadow-sm hover:-translate-y-0.5 active:translate-y-0 transition-all"
+                                onclick="handleJoinQueue('{{ service.id }}', '{{ service.name|escapejs }}', 'Government Office', '{{ service.average_service_time }} mins')">
+                            <span class="material-symbols-outlined text-[18px]">confirmation_number</span>
+                            <span>Join Queue</span>
+                        </button>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- CATEGORY 3: Hospitals -->
+    <section class="category-section flex flex-col gap-space-md transition-all duration-300"
+             id="section-hospitals">
+
+        <div class="flex items-center justify-between pb-space-xs">
+            <div class="flex items-center gap-space-sm">
+                <div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-[20px]">local_hospital</span>
+                </div>
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Hospitals</h2>
+                    <p class="font-body-sm text-body-sm text-outline">Consultation, billing, and patient assistance</p>
+                </div>
+            </div>
+            <span class="font-label-caps text-label-caps tracking-widest text-outline uppercase">3 Services Available</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+            {% for service in services %}
+                {% if service.category == 'Hospital' %}
+                <div class="group bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-200">
+                    <div class="flex flex-col gap-space-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-caps text-label-caps uppercase tracking-wider text-primary bg-surface-container px-2.5 py-1 rounded-full">Patient</span>
+                            <div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+                                <span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+                                <span>Avg wait: {{ service.average_service_time }} mins</span>
+                            </div>
+                        </div>
+                        <h3 class="font-headline-sm text-headline-sm text-on-surface mt-space-xs group-hover:text-primary transition-colors">{{ service.name }}</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Join the virtual queue for hospital services and patient assistance.</p>
+                    </div>
+                    <div class="pt-space-lg mt-space-md">
+                        <button type="button" class="w-full inline-flex items-center justify-center gap-space-xs bg-primary text-on-primary font-label-lg text-label-lg px-space-md py-space-sm rounded-lg hover:bg-primary-container shadow-sm hover:-translate-y-0.5 active:translate-y-0 transition-all"
+                                onclick="handleJoinQueue('{{ service.id }}', '{{ service.name|escapejs }}', 'Hospital', '{{ service.average_service_time }} mins')">
+                            <span class="material-symbols-outlined text-[18px]">confirmation_number</span>
+                            <span>Join Queue</span>
+                        </button>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- CATEGORY 4: Banks -->
+    <section class="category-section flex flex-col gap-space-md transition-all duration-300"
+             id="section-banks">
+
+        <div class="flex items-center justify-between pb-space-xs">
+            <div class="flex items-center gap-space-sm">
+                <div class="w-9 h-9 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+                    <span class="material-symbols-outlined text-[20px]">payments</span>
+                </div>
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Banks</h2>
+                    <p class="font-body-sm text-body-sm text-outline">Banking counters, account services, and customer assistance</p>
+                </div>
+            </div>
+            <span class="font-label-caps text-label-caps tracking-widest text-outline uppercase">3 Services Available</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+            {% for service in services %}
+                {% if service.category == 'Bank' %}
+                <div class="group bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-200">
+                    <div class="flex flex-col gap-space-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="font-label-caps text-label-caps uppercase tracking-wider text-primary bg-surface-container px-2.5 py-1 rounded-full">Banking</span>
+                            <div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+                                <span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+                                <span>Avg wait: {{ service.average_service_time }} mins</span>
+                            </div>
+                        </div>
+                        <h3 class="font-headline-sm text-headline-sm text-on-surface mt-space-xs group-hover:text-primary transition-colors">{{ service.name }}</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Join the virtual queue for banking transactions and customer services.</p>
+                    </div>
+                    <div class="pt-space-lg mt-space-md">
+                        <button type="button" class="w-full inline-flex items-center justify-center gap-space-xs bg-primary text-on-primary font-label-lg text-label-lg px-space-md py-space-sm rounded-lg hover:bg-primary-container shadow-sm hover:-translate-y-0.5 active:translate-y-0 transition-all"
+                                onclick="handleJoinQueue('{{ service.id }}', '{{ service.name|escapejs }}', 'Bank', '{{ service.average_service_time }} mins')">
+                            <span class="material-symbols-outlined text-[18px]">confirmation_number</span>
+                            <span>Join Queue</span>
+                        </button>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
+
+<!-- Operational Flow Informational Module -->
+<section class="w-full px-margin pb-space-xl max-w-6xl mx-auto">
+<div class="bg-surface-container-low rounded-xl p-space-xl flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex items-start gap-space-md max-w-xl">
+<div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary text-[24px]">devices</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Universal Remote Tracking</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+            After clicking <strong class="text-on-surface">Join Queue</strong>, your digital ticket stays live in your browser. Receive on-screen updates before your number is called.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<div class="flex items-center gap-2 px-space-md py-space-sm bg-surface-container-lowest rounded-lg shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="font-label-lg text-label-lg text-on-surface">Zero App Installation</span>
+</div>
+<div class="flex items-center gap-2 px-space-md py-space-sm bg-surface-container-lowest rounded-lg shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="font-label-lg text-label-lg text-on-surface">Real-Time Sync</span>
+</div>
+</div>
+</div>
+</section>
+<script>
+    let notificationTimeout;
+
+    function filterCategory(categoryKey) {
+      const allSections = document.querySelectorAll('.category-section');
+      const allTabs = document.querySelectorAll('.category-pill');
+
+      // Update active pill styling
+      allTabs.forEach(tab => {
+        tab.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        tab.classList.add('text-on-surface-variant');
+      });
+
+      const activeTab = document.getElementById('tab-' + categoryKey);
+      if (activeTab) {
+        activeTab.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        activeTab.classList.remove('text-on-surface-variant');
+      }
+
+      // Show/hide sections
+      if (categoryKey === 'all') {
+        allSections.forEach(section => {
+          section.style.display = 'flex';
+          section.style.opacity = '1';
+        });
+      } else {
+        allSections.forEach(section => {
+          if (section.id === 'section-' + categoryKey) {
+            section.style.display = 'flex';
+            section.style.opacity = '1';
+          } else {
+            section.style.display = 'none';
+          }
+        });
+      }
+    }
+
+    
+async function handleJoinQueue(serviceId, serviceName, categoryName, waitTime) {
+    const modal = document.getElementById('join-modal');
+    const modalDesc = document.getElementById('modal-desc');
+
+    const csrfToken = document.querySelector(
+    'input[name="csrfmiddlewaretoken"]'
+)?.value;
+
+    if (!csrfToken) {
+        alert('Security token not found. Please refresh the page.');
+        return;
+    }
+
+    try {
+        const response = await fetch('/join-queue/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': csrfToken
+            },
+            body: new URLSearchParams({
+                service_id: serviceId
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.error || 'Unable to join the queue.');
+            return;
+        }
+
+        modalDesc.innerHTML =
+            `Ticket <strong>#${data.ticket_number}</strong> booked for ` +
+            `<strong>${data.service_name}</strong> (${data.category}). ` +
+            `Estimated service time: ${data.wait_time} mins`;
+
+        modal.classList.remove(
+            'translate-y-32', 'opacity-0', 'pointer-events-none'
+        );
+        modal.classList.add(
+            'translate-y-0', 'opacity-100', 'pointer-events-auto'
+        );
+
+        setTimeout(() => { window.location.href = "{% url 'client_dashboard' %}"; }, 1800);
+        clearTimeout(notificationTimeout);
+        notificationTimeout = setTimeout(() => {
+            dismissNotification();
+        }, 5000);
+
+    } catch (error) {
+        console.error(error);
+        alert('Could not connect to the server. Please try again.');
+    }
+}
+
+
+    function dismissNotification() {
+      const modal = document.getElementById('join-modal');
+      modal.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+      modal.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+    }
+    // Open the category chosen on the dashboard (e.g. /services/?category=hospitals)
+    const wantedCategory = new URLSearchParams(window.location.search).get('category');
+    if (wantedCategory && document.getElementById('section-' + wantedCategory)) {
+      filterCategory(wantedCategory);
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest shadow-[0_-1px_8px_rgba(0,0,0,0.03)]"><div class="w-full px-margin py-space-xl flex flex-col items-center text-center gap-space-lg"><div class="flex items-center gap-2"><div class="w-10 h-10 rounded-xl bg-[#0058BE] flex items-center justify-center text-white font-bold text-2xl">Q</div><span class="font-bold text-2xl text-[#0B1C30]">Queueless</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Queueless is a universal virtual queue management platform that allows people to join queues digitally instead of standing in physical lines across college campuses, government offices, hospitals, and banks.</p><div class="flex flex-wrap items-center justify-center gap-gutter"><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="/">Home</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="services" href="/services/">Services</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="login" href="/login/">Login</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="register" href="/register/">Register</a></div><p class="font-body-sm text-body-sm text-outline pt-space-md">© 2025 Queueless. All rights reserved.</p></div></footer>
+</body></html>
